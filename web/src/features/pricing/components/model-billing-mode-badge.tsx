@@ -31,9 +31,20 @@ interface ModelBillingModeBadgeProps {
   className?: string
 }
 
+// Only suppress the badge for the catalog's unconditional input/output formula.
+const fixedTokenRate =
+  /^tier\(\s*"base"\s*,\s*p\s*\*\s*\d+(?:\.\d+)?\s*\+\s*c\s*\*\s*\d+(?:\.\d+)?\s*\)$/
+
 export function ModelBillingModeBadge(props: ModelBillingModeBadgeProps) {
   const { t } = useTranslation()
   const labelKey = getBillingModeLabelKey(props.model)
+  if (
+    labelKey === 'Dynamic Pricing' &&
+    !props.model.billing_plugin_variants?.length &&
+    fixedTokenRate.test(props.model.billing_expr?.trim() ?? '')
+  ) {
+    return null
+  }
   const label = t(labelKey)
   const isCaption = props.appearance === 'caption'
   let variant: StatusVariant = 'purple'

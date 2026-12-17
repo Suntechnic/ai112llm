@@ -411,6 +411,22 @@ describe('model cards', () => {
     expect(screen.getByText('Output').parentElement).toHaveTextContent(
       /\$0.0225\s*\/\s*1K/
     )
+    expect(screen.queryByText('Dynamic Pricing')).not.toBeInTheDocument()
+  })
+
+  it('keeps the dynamic badge when context length changes rates', () => {
+    render(
+      <ModelCard
+        model={pricingModel({
+          billing_mode: 'tiered_expr',
+          billing_expr:
+            'p <= 1000 ? tier("base", p * 3 + c * 15) : tier("long", p * 6 + c * 30)',
+        })}
+        onClick={vi.fn()}
+        tokenUnit='M'
+      />
+    )
+    expect(screen.getByText('Dynamic Pricing')).toBeInTheDocument()
   })
 
   it('shows the cache read price of an expression model after its input and output prices', () => {
