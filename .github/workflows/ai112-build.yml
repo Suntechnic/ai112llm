@@ -2,6 +2,8 @@ name: AI-112 build
 
 on:
   push:
+    branches: [ai112]
+    paths: [VERSION]
     tags: ['ai112/v*-ai112.*']
   workflow_dispatch:
 
@@ -42,8 +44,11 @@ jobs:
       - name: Set frontend and backend version
         run: |
           version="sha-${GITHUB_SHA}"
-          if [[ "$GITHUB_REF" == refs/tags/ai112/* ]]; then
-            version="${GITHUB_REF_NAME#ai112/}"
+          if [[ "$GITHUB_REF" == refs/tags/ai112/* || "$GITHUB_EVENT_NAME" == push ]]; then
+            version=$(cat VERSION)
+            if [[ "$GITHUB_REF" == refs/tags/ai112/* ]]; then
+              version="${GITHUB_REF_NAME#ai112/}"
+            fi
             [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?-ai112\.[0-9]+$ ]]
           fi
           echo "$version" > VERSION
