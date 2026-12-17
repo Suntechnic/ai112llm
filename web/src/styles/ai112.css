@@ -1,0 +1,158 @@
+/* New API default theme. Preserve explicit user-selected presets and fonts. */
+@font-face{font-family:Manrope;src:url('/branding/fonts/manrope-latin.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('/branding/fonts/manrope-cyrillic.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:JetBrains;src:url('/branding/fonts/jetbrains-mono-latin.woff2');font-weight:100 800;font-display:swap}
+@font-face{font-family:JetBrains;src:url('/branding/fonts/jetbrains-mono-cyrillic.woff2');font-weight:100 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
+
+html:root:not([data-theme-font]), html:root[data-theme-font="default"] {
+  --font-ui-sans: Manrope, system-ui, sans-serif;
+  --font-body: var(--font-ui-sans);
+  --font-sans: var(--font-ui-sans);
+  --font-mono: JetBrains, ui-monospace, monospace;
+}
+
+html:root:is(:not([data-theme-preset]), [data-theme-preset="default"], [data-theme-preset="simple-large"]:has(.min-h-svh.overflow-x-clip)) {
+  --background: #f6f8f2;
+  --foreground: #172c23;
+  --card: #fff;
+  --primary: #216447;
+  --primary-foreground: #fff;
+  --secondary: #e1ebdd;
+  --secondary-foreground: #204e39;
+  --muted: #edf2e9;
+  --muted-foreground: #506557;
+  --accent: #e1f1ce;
+  --accent-foreground: #173c2a;
+  --input: #adbfaf;
+  --border: #d7e2d6;
+  --ring: #297c55;
+  --sidebar: #e9f0e5;
+  --sidebar-accent: #c8e584;
+  --sidebar-accent-foreground: #172c23;
+  --chart-1: #216447;
+  --chart-2: #7354a0;
+  --chart-3: #39947d;
+  --chart-4: #aa651d;
+  --chart-5: #698729;
+  --ai112-glow: #c8e58438;
+  --ai112-dot: #21644712;
+  --ai112-shadow: 0 3px 14px #143b2408;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+html:root.dark:is(:not([data-theme-preset]), [data-theme-preset="default"], [data-theme-preset="simple-large"]:has(.min-h-svh.overflow-x-clip)) {
+  --background: #101e18;
+  --foreground: #f6f8f2;
+  --card: #192d24;
+  --primary: #91e3ac;
+  --primary-foreground: #101e18;
+  --secondary: #263f33;
+  --secondary-foreground: #daefdc;
+  --muted: #21382e;
+  --muted-foreground: #b6ccbd;
+  --accent: #2a4737;
+  --accent-foreground: #e2f5cf;
+  --input: #547462;
+  --border: #334d40;
+  --ring: #7ed598;
+  --sidebar: #14281f;
+  --sidebar-accent: #365634;
+  --sidebar-accent-foreground: #ddf5a8;
+  --chart-1: #91e3ac;
+  --chart-2: #c5acff;
+  --chart-3: #62c6cd;
+  --chart-4: #f2b77f;
+  --chart-5: #c8e584;
+  --ai112-glow: #7ed59815;
+  --ai112-dot: #e1ebdd0d;
+  --ai112-shadow: 0 4px 16px #07150e30;
+}
+
+:where(html:not([data-theme-preset]), html[data-theme-preset="default"]) {
+  & main[data-slot="sidebar-inset"], & main.min-h-screen {
+    background-image: radial-gradient(ellipse at 86% 0, var(--ai112-glow), transparent 60%),
+      radial-gradient(var(--ai112-dot) .8px, transparent 1px);
+    background-size: 100% 32rem, 24px 24px;
+    background-repeat: no-repeat, repeat;
+  }
+  & :is(h1,h2,[data-slot="card-title"]):not(.font-mono) {
+    font-weight: 800;
+    letter-spacing: -.025em;
+  }
+  & :is(a,button).bg-primary:not([role], [aria-pressed], [data-slot="sidebar-menu-button"]) {
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  & .bg-card.rounded-2xl.border, & [data-slot="card"] {
+    box-shadow: var(--ai112-shadow);
+    border-radius: 1.35rem;
+  }
+  & [data-sidebar="menu-button"][data-active="true"] {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+    font-weight: 700;
+  }
+  & thead th {font-weight: 700; color: var(--secondary-foreground)}
+  & td {font-variant-numeric: tabular-nums}
+}
+
+/* The public layout uses an inline gradient independent of the console. */
+.min-h-svh.overflow-x-clip:has(a[aria-current="page"]:is([href="/pricing"],[href="/rankings"])) {
+  --public-glow: #c8e58450;
+  --public-dot: #21644714;
+  html.dark & { --public-glow: #7ed5981c; --public-dot: #e1ebdd12; }
+  & .pointer-events-none.absolute.inset-x-0.top-0[aria-hidden="true"][style*="radial-gradient"] {
+    background: radial-gradient(ellipse at 75% 4%, var(--public-glow), transparent 62%),
+      radial-gradient(var(--public-dot) .8px, transparent 1px) 0 0/24px 24px !important;
+    opacity: 1;
+  }
+  & h1 {color: var(--primary); font-weight: 800; letter-spacing: -.03em}
+  & a[aria-current="page"], & [role="tab"][aria-selected="true"] {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  & [role="tablist"] {padding-block: 6px}
+  & [role="tab"][aria-selected="true"] > .bg-foreground {background: transparent}
+  & .bg-card:is(.rounded-lg,.rounded-xl) {
+    border-radius: 1.25rem;
+    border-color: var(--border);
+    box-shadow: var(--ai112-shadow, 0 3px 14px #143b2408);
+  }
+  & [data-slot="card-footer"] > .flex.border-t {flex-wrap: wrap}
+  & [data-slot="card-footer"] dl {flex-wrap: wrap; gap: .75rem}
+  & [data-slot="card-footer"] button {margin-inline-start:auto; color:var(--primary); font-weight:700}
+  & input.w-full.pl-10 {border-radius: 999px; background:var(--card)}
+}
+
+/* The landing scrolls inside its own frame, independently of the public header. */
+.min-h-svh.overflow-x-clip > header.fixed.top-0 {
+  --glass-base: #f6f8f2;
+  --glass-edge: #2164471f;
+  html.dark & {
+    --glass-base: #101e18;
+    --glass-edge: #e1ebdd24;
+  }
+  background-color: var(--glass-base);
+  box-shadow: inset 0 -1px var(--glass-edge), 0 4px 20px #172c230a;
+  @supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+    background-color: color-mix(in srgb, var(--glass-base) 94%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+}
+
+.min-h-svh.overflow-x-clip iframe[src$="/branding/home.html"] {
+  display: block;
+  box-sizing: border-box;
+  padding-top: 4rem;
+  height: 100dvh;
+}
