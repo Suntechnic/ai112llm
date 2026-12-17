@@ -1,8 +1,8 @@
 /* New API default theme. Preserve explicit user-selected presets and fonts. */
-@font-face{font-family:Manrope;src:url('/branding/fonts/manrope-latin.woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:Manrope;src:url('/branding/fonts/manrope-cyrillic.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
-@font-face{font-family:JetBrains;src:url('/branding/fonts/jetbrains-mono-latin.woff2');font-weight:100 800;font-display:swap}
-@font-face{font-family:JetBrains;src:url('/branding/fonts/jetbrains-mono-cyrillic.woff2');font-weight:100 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Manrope;src:url('./ai112-fonts/manrope-latin.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('./ai112-fonts/manrope-cyrillic.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:JetBrains;src:url('./ai112-fonts/jetbrains-mono-latin.woff2');font-weight:100 800;font-display:swap}
+@font-face{font-family:JetBrains;src:url('./ai112-fonts/jetbrains-mono-cyrillic.woff2');font-weight:100 800;font-display:swap;unicode-range:U+0400-045F,U+2116}
 
 html:root:not([data-theme-font]), html:root[data-theme-font="default"] {
   --font-ui-sans: Manrope, system-ui, sans-serif;
