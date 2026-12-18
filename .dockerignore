@@ -1,6 +1,7 @@
 .github
 .git
 *.md
+!setting/ai112/*.md
 .vscode
 .gitignore
 Makefile

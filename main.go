@@ -32,8 +32,11 @@ import (
 	"github.com/QuantumNous/new-api/router"
 	"github.com/QuantumNous/new-api/service"
 	"github.com/QuantumNous/new-api/service/authz"
+	"github.com/QuantumNous/new-api/setting/ai112"
+	"github.com/QuantumNous/new-api/setting/operation_setting"
 	_ "github.com/QuantumNous/new-api/setting/performance_setting"
 	"github.com/QuantumNous/new-api/setting/ratio_setting"
+	"github.com/QuantumNous/new-api/setting/system_setting"
 
 	"github.com/bytedance/gopkg/util/gopool"
 	"github.com/gin-gonic/gin"
@@ -370,6 +373,12 @@ func InitResources() error {
 			common.SysError(common.LogText("failed to migrate sensitive words: %s", err.Error()))
 		}
 	}
+	// Saved administrator options take precedence over the distribution defaults.
+	common.SystemName = "Ai-112 LLM Gateway"
+	operation_setting.GetGeneralSetting().DocsLink = "/docs"
+	legal := system_setting.GetLegalSettings()
+	legal.PrivacyPolicy = ai112.PrivacyPolicy
+	legal.UserAgreement = ai112.UserAgreement
 	model.InitOptionMap()
 
 	// 清理旧的磁盘缓存文件

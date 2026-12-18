@@ -19,6 +19,13 @@ type WebAssets struct {
 }
 
 func SetWebRouter(router *gin.Engine, assets WebAssets, pluginDispatcher gin.HandlerFunc) {
+	// Keep previously published links and saved site options working.
+	router.GET("/branding/home.html", func(c *gin.Context) {
+		c.Redirect(http.StatusFound, "/")
+	})
+	router.GET("/branding/docs.html", func(c *gin.Context) {
+		c.Redirect(http.StatusFound, "/docs")
+	})
 	frontendFS := common.EmbedFolder(assets.BuildFS, "web/dist")
 	compress := gzip.Gzip(gzip.DefaultCompression)
 

@@ -133,7 +133,7 @@ html:root.dark:is(:not([data-theme-preset]), [data-theme-preset="default"], [dat
   & input.w-full.pl-10 {border-radius: 999px; background:var(--card)}
 }
 
-/* The landing scrolls inside its own frame, independently of the public header. */
+/* Fixed public header. */
 .min-h-svh.overflow-x-clip > header.fixed.top-0 {
   --glass-base: #f6f8f2;
   --glass-edge: #2164471f;
@@ -148,11 +148,4 @@ html:root.dark:is(:not([data-theme-preset]), [data-theme-preset="default"], [dat
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
   }
-}
-
-.min-h-svh.overflow-x-clip iframe[src$="/branding/home.html"] {
-  display: block;
-  box-sizing: border-box;
-  padding-top: 4rem;
-  height: 100dvh;
 }

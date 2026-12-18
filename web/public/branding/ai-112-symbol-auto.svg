@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI-112" width="224" height="224" viewBox="0 0 224 224">
+  <title>AI-112</title>
+  <style>
+    svg { color: #270954; }
+    .accent { color: #408B5C; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #F6F8F2; }
+      .accent { color: #7ED598; }
+    }
+  </style>
+  <g transform="translate(8 12)" fill="currentColor" stroke-width="21">
+    <path class="accent" d="M47 100H182" stroke="currentColor"/>
+    <path d="M11 100H43C99 100 85 26 150 26H182M43 100C99 100 85 174 150 174H182" fill="none" stroke="currentColor" stroke-linecap="round"/>
+    <circle cx="182" cy="26" r="26"/>
+    <circle class="accent" cx="182" cy="100" r="26" fill="currentColor"/>
+    <circle cx="182" cy="174" r="26"/>
+  </g>
+</svg>

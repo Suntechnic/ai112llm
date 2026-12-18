@@ -48,6 +48,14 @@ func GetStatus(c *gin.Context) {
 	defer common.OptionMapRWMutex.RUnlock()
 
 	legalSetting := system_setting.GetLegalSettings()
+	logo := common.Logo
+	if logo == "" || logo == "https://llm.ai-112.ru/branding/ai-112-symbol-auto.svg" {
+		logo = "/branding/ai-112-symbol-auto.svg"
+	}
+	docs := operation_setting.GetGeneralSetting().DocsLink
+	if docs == "https://llm.ai-112.ru/branding/docs.html" {
+		docs = "/docs"
+	}
 
 	data := gin.H{
 		"version":                     common.Version,
@@ -65,14 +73,14 @@ func GetStatus(c *gin.Context) {
 		"telegram_bot_name":           common.TelegramBotName,
 		"theme":                       "default",
 		"system_name":                 common.SystemName,
-		"logo":                        common.Logo,
+		"logo":                        logo,
 		"footer_html":                 common.Footer,
 		"wechat_qrcode":               common.WeChatAccountQRCodeImageURL,
 		"wechat_login":                common.WeChatAuthEnabled,
 		"server_address":              system_setting.ServerAddress,
 		"turnstile_check":             common.TurnstileCheckEnabled,
 		"turnstile_site_key":          common.TurnstileSiteKey,
-		"docs_link":                   operation_setting.GetGeneralSetting().DocsLink,
+		"docs_link":                   docs,
 		"quota_per_unit":              common.QuotaPerUnit,
 		// 兼容旧前端：保留 display_in_currency，同时提供新的 quota_display_type
 		"display_in_currency":           operation_setting.IsCurrencyDisplay(),
