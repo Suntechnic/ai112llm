@@ -7,6 +7,10 @@ on:
     tags: ['ai112/v*-ai112.*']
   workflow_dispatch:
 
+concurrency:
+  group: ai112-${{ github.event_name == 'push' && 'release' || github.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -44,7 +48,7 @@ jobs:
       - name: Set frontend and backend version
         run: |
           version="sha-${GITHUB_SHA}"
-          if [[ "$GITHUB_REF" == refs/tags/ai112/* || "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             version=$(cat VERSION)
             if [[ "$GITHUB_REF" == refs/tags/ai112/* ]]; then
               version="${GITHUB_REF_NAME#ai112/}"
@@ -65,7 +69,9 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+          tags: |
+            ${{ env.IMAGE }}:${{ env.VERSION }}
+            ${{ github.event_name == 'push' && format('{0}:latest', env.IMAGE) || '' }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.version=${{ env.VERSION }}
