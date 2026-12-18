@@ -22,8 +22,8 @@ import { useTranslation } from 'react-i18next'
 import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
 import { useTheme } from '@/context/theme-provider'
-import { isLikelyHtml } from '@/lib/content-format'
 import { Landing } from '@/features/ai112/landing'
+import { isLikelyHtml } from '@/lib/content-format'
 
 import { useHomePageContent } from './hooks'
 
@@ -64,9 +64,13 @@ export function Home() {
     )
   }
 
-  if (!content || content === 'https://llm.ai-112.ru/branding/home.html' || content === '/branding/home.html') {
+  if (
+    !content ||
+    content === 'https://llm.ai-112.ru/branding/home.html' ||
+    content === '/branding/home.html'
+  ) {
     return (
-      <PublicLayout showMainContainer={false}>
+      <PublicLayout showMainContainer={false} showFooter={false}>
         <Landing />
       </PublicLayout>
     )

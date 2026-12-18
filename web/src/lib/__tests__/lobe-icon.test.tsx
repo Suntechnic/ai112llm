@@ -126,6 +126,11 @@ describe('Lobe icons', () => {
     expect(screen.getByText('N')).toHaveStyle({ width: '30px', height: '30px' })
     rerender(getLobeIcon('  '))
     expect(screen.getByText('?')).toBeVisible()
+    rerender(getLobeIcon('Ai112', 32))
+    expect(screen.getByRole('presentation', { hidden: true })).toHaveAttribute(
+      'width',
+      '32'
+    )
     rerender(getLobeIcon('SGLang', 24))
     expect(screen.getByRole('presentation', { hidden: true })).toHaveAttribute(
       'width',
@@ -135,6 +140,7 @@ describe('Lobe icons', () => {
       expect.arrayContaining([
         'OpenAI',
         'Claude.Color',
+        'Ai112',
         'SGLang',
         'Sub2API',
         'Wan',

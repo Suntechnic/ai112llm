@@ -1,6 +1,5 @@
 {
   "translation": {
-    "Example request": "Пример запроса",
     "360": "360",
     "1000": "1000",
     "10000": "10000",
@@ -1419,6 +1418,7 @@
     "Compare each vendor's token share over the past month": "Сравните долю токенов каждого поставщика за последний месяц",
     "Compare each vendor's token share since launch": "Сравните долю токенов каждого поставщика с момента запуска",
     "Compare prices and choose a source for each model.": "Сравните цены и выберите источник для каждой модели.",
+    "Compare pricing, request formats, and available models for API integration.": "Сравнивайте тарифы, форматы запросов и доступные модели для подключения по API.",
     "Compare the most popular models on the platform": "Сравните самые популярные модели на платформе",
     "Comparison operator": "Оператор сравнения",
     "compatible API routes": "совместимых API-маршрутов",
@@ -2546,6 +2546,7 @@
     "Example (all channels):": "Пример (все каналы):",
     "Example (specific channels):": "Пример (указанные каналы):",
     "Example price": "Пример цены",
+    "Example request": "Пример запроса",
     "Example spec": "Пример спецификации",
     "Example:": "Пример:",
     "Example: {{value}}": "Пример: {{value}}",
