@@ -57,7 +57,7 @@ export function filterBySearch(
     (m) =>
       m.model_name?.toLowerCase().includes(lowerQuery) ||
       m.description?.toLowerCase().includes(lowerQuery) ||
-      m.tags?.toLowerCase().includes(lowerQuery) ||
+      parseTags(m.tags).some((tag) => tag.toLowerCase().includes(lowerQuery)) ||
       m.vendor_name?.toLowerCase().includes(lowerQuery)
   )
 }
@@ -285,15 +285,27 @@ export function filterAndSortModels(
   return result
 }
 
-/**
- * Parse tags from comma-separated string
- */
+const badgeTags = [
+  'badge:new',
+  'badge:best-price',
+  'badge:best-choice',
+] as const
+
+export function parseCardTags(value?: string) {
+  const tags: string[] = []
+  const badges = new Set<(typeof badgeTags)[number]>()
+  for (const tag of value?.split(/[,;|\s]+/) ?? []) {
+    if (!tag) continue
+    const key = tag.toLowerCase()
+    const badge = badgeTags.find((candidate) => candidate === key)
+    if (badge) badges.add(badge)
+    else tags.push(tag)
+  }
+  return { tags, badges }
+}
+
 export function parseTags(tagsString?: string): string[] {
-  if (!tagsString) return []
-  return tagsString
-    .split(/[,;|\s]+/)
-    .map((t) => t.trim())
-    .filter(Boolean)
+  return parseCardTags(tagsString).tags
 }
 
 /**

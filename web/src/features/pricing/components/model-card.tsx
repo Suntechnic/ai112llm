@@ -16,11 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Sparkles, Star, Tag } from 'lucide-react'
 import { memo, useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
+import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { getLobeIcon } from '@/lib/lobe-icon'
@@ -36,7 +37,7 @@ import {
   getDynamicPricingSummary,
   isUnconfiguredTaskUsageModel,
 } from '../lib/dynamic-price'
-import { parseTags } from '../lib/filters'
+import { parseCardTags } from '../lib/filters'
 import { isTokenBasedModel } from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, formatRequestPrice } from '../lib/price'
@@ -66,7 +67,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   const model = useMemo(() => withBasePricing(props.model), [props.model])
   const isTokenBased = isTokenBasedModel(model)
   const tokenUnitLabel = tokenUnit === 'K' ? '1K' : '1M'
-  const tags = parseTags(props.model.tags)
+  const { tags, badges } = parseCardTags(props.model.tags)
   const groups = props.model.enable_groups || []
   const endpoints = props.model.supported_endpoint_types || []
   const modelIconKey = props.model.icon || props.model.vendor_icon
@@ -306,6 +307,37 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
         />
       </CardHeader>
       <CardContent className='flex flex-1 flex-col gap-3'>
+        {badges.size > 0 && (
+          <div className='flex flex-wrap gap-1.5'>
+            {badges.has('badge:new') && (
+              <StatusBadge
+                type='badge'
+                icon={Sparkles}
+                label={t('New arrival')}
+                copyable={false}
+                className='gap-1 bg-sky-50 px-2.5 py-1 font-semibold text-sky-800 ring-1 ring-sky-500/20 ring-inset dark:bg-sky-400/10 dark:text-sky-200'
+              />
+            )}
+            {badges.has('badge:best-price') && (
+              <StatusBadge
+                type='badge'
+                icon={Tag}
+                label={t('Best price')}
+                copyable={false}
+                className='gap-1 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800 ring-1 ring-emerald-500/20 ring-inset dark:bg-emerald-400/10 dark:text-emerald-200'
+              />
+            )}
+            {badges.has('badge:best-choice') && (
+              <StatusBadge
+                type='badge'
+                icon={Star}
+                label={t('Best choice')}
+                copyable={false}
+                className='gap-1 bg-amber-50 px-2.5 py-1 font-semibold text-amber-900 ring-1 ring-amber-500/25 ring-inset dark:bg-amber-400/10 dark:text-amber-200'
+              />
+            )}
+          </div>
+        )}
         <div className='flex min-w-0 flex-col gap-1.5'>
           <p className='text-muted-foreground line-clamp-2 text-[13px] leading-5 break-words'>
             {props.model.description || t('No description available.')}

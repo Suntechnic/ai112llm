@@ -371,16 +371,11 @@ describe('pricing controls', () => {
     expect(props.onSortChange).toHaveBeenCalledWith('requests')
   })
 
-  it('opens mobile filters from the left, selects a group, and restores focus on close', async () => {
+  it('only offers filters for a filtered catalog and lets users reset them', async () => {
     const props = toolbarProps()
     const user = userEvent.setup()
     const { rerender } = render(<PricingToolbar {...props} />)
-    await user.click(screen.getByRole('button', { name: 'Filter' }))
-    const dialog = await screen.findByRole('dialog', { name: 'Filter' })
-    expect(dialog).toHaveAttribute('data-side', 'left')
-    expect(within(dialog).getByRole('button', { name: 'Reset' })).toBeDisabled()
-    await user.click(within(dialog).getByRole('button', { name: /premium/ }))
-    expect(props.onGroupChange).toHaveBeenCalledWith('premium')
+    expect(screen.queryByRole('button', { name: /Filter/ })).toBeNull()
     rerender(
       <PricingToolbar
         {...props}
@@ -389,12 +384,14 @@ describe('pricing controls', () => {
         activeFilterCount={1}
       />
     )
+    await user.click(screen.getByRole('button', { name: /Filter/ }))
+    const dialog = await screen.findByRole('dialog', { name: 'Filter' })
     expect(
       within(dialog).getByRole('button', { name: /premium/ })
     ).toHaveAttribute('aria-pressed', 'true')
     await user.click(within(dialog).getByRole('button', { name: 'Reset' }))
     expect(props.onClearFilters).toHaveBeenCalledOnce()
-    await user.keyboard('{Escape}')
-    expect(await screen.findByRole('button', { name: /Filter/ })).toHaveFocus()
+    rerender(<PricingToolbar {...props} />)
+    expect(screen.queryByRole('button', { name: /Filter/ })).toBeNull()
   })
 })

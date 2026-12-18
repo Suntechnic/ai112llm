@@ -255,6 +255,30 @@ describe('model cards', () => {
     expect(within(idle).getByText('—t/s')).toBeVisible()
   })
 
+  it('shows each badge once and keeps only regular tags in the tooltip', () => {
+    const model = pricingModel({
+      tags: 'chat,badge:new;badge:best-price|badge:best-choice BADGE:NEW,vision',
+    })
+    render(<ModelCard model={model} onClick={vi.fn()} />)
+    expect(screen.getByText('New arrival')).toBeVisible()
+    expect(screen.getByText('Best price')).toBeVisible()
+    expect(screen.getByText('Best choice')).toBeVisible()
+    expect(screen.getByText('chat, vision')).toHaveAttribute(
+      'title',
+      'chat, vision'
+    )
+    expect(screen.queryByText(/badge:/i)).toBeNull()
+  })
+
+  it('omits the tags row when a model has only a price badge', () => {
+    const model = pricingModel({ tags: 'badge:best-price' })
+    render(<ModelCard model={model} onClick={vi.fn()} />)
+    expect(screen.getByText('Best price')).toBeVisible()
+    expect(screen.queryByText('New arrival')).toBeNull()
+    expect(screen.queryByText('Best choice')).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Tags' })).toBeNull()
+  })
+
   it('keeps group, endpoint and tag overflow counts with their own metadata', () => {
     const groups = ['default-with-a-long-group-name', 'premium', 'internal']
     const endpoints = ['openai-response', 'openai', 'claude', 'gemini', 'jina']
