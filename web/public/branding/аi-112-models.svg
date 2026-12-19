@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Модели ai-112" width="224" height="224" viewBox="0 0 224 224">
+  <title>Модели ai-112</title>
+  <g fill="#270954">
+    <circle cx="34" cy="38" r="26"/>
+    <circle cx="34" cy="112" r="26"/>
+    <circle cx="34" cy="186" r="26"/>
+    <path d="M34 38H55C111 38 110 112 158 112C110 112 111 186 55 186H34M34 112H158" fill="none" stroke="#270954" stroke-width="21" stroke-linejoin="round"/>
+  </g>
+  <path fill="#408B5C" d="M175 76Q179 66 183 76C188 96 195 103 212 108Q222 112 212 116C195 121 188 128 183 148Q179 158 175 148C170 128 163 121 146 116Q136 112 146 108C163 103 170 96 175 76Z"/>
+</svg>

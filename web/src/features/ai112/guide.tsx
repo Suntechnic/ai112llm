@@ -20,7 +20,8 @@ export function Guide() {
             <a href='#request'>03 · Первый запрос</a>
             <a href='#response'>04 · Ответ и расход</a>
             <a href='#errors'>05 · Ошибки</a>
-            <a href='#help'>06 · Поддержка</a>
+            <a href='#opencode'>06 · OpenCode</a>
+            <a href='#help'>07 · Поддержка</a>
           </nav>
           <article>
             <h1>
@@ -141,7 +142,60 @@ export function Guide() {
                 повторяется, сообщите о ней поддержке.
               </p>
             </details>
-            <h2 id='help'>06 · Поддержка</h2>
+            <h2 id='opencode'>06 · Подключение OpenCode</h2>
+            <p>
+              Чтобы использовать модели шлюза в OpenCode, добавьте провайдера{' '}
+              <code>ai-112</code> в файл{' '}
+              <code>~/.config/opencode/opencode.jsonc</code> и сохраните API-ключ
+              в учётных данных OpenCode.
+            </p>
+            <pre>
+              <code>{`{
+  "provider": {
+    "ai-112": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ai-112 LLM Gateway",
+      "options": {
+        "baseURL": "${window.location.origin}/v1"
+      },
+      "models": {}
+    }
+  }
+}`}</code>
+            </pre>
+            <p>
+              Для синхронизации списка моделей, их названий и цен за токены
+              нужен Node.js и скрипт <code>sync-models.cjs</code>. Скрипт читает
+              активный ключ через <code>opencode auth export</code>, запрашивает{' '}
+              <code>/models</code> и <code>/api/pricing</code> (если доступен),
+              удаляет отсутствующие в API модели и перед записью создаёт
+              резервную копию{' '}
+              <code>~/.config/opencode/opencode.jsonc.sync-models.bak</code>.
+            </p>
+            <div className='actions'>
+              <a
+                className='pill primary'
+                href='/downloads/sync-models.cjs'
+                download='sync-models.cjs'
+              >
+                Скачать sync-models.cjs
+              </a>
+            </div>
+            <pre>
+              <code>{`curl -fsSL ${window.location.origin}/downloads/sync-models.cjs -o sync-models.cjs
+node sync-models.cjs --dry-run
+node sync-models.cjs`}</code>
+            </pre>
+            <p>
+              По умолчанию обновляется провайдер <code>ai-112</code>. Чтобы
+              выбрать другой идентификатор провайдера из конфига, передайте его
+              первым аргументом: <code>node sync-models.cjs my-provider</code>.
+              Флаг <code>--dry-run</code> показывает изменения без записи в
+              файл. В <code>baseURL</code> поддерживается только{' '}
+              <code>https://</code> без логина, пароля, параметров запроса и
+              фрагмента.
+            </p>
+            <h2 id='help'>07 · Поддержка</h2>
             <p>
               Укажите время запроса с часовым поясом, модель, код ошибки и
               идентификатор запроса, если он есть. Не отправляйте ключ,
